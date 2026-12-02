@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vellore Nexus — VIT Vellore Interdisciplinary Collaboration Platform (Provisional)</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="provisional-bar" role="region" aria-label="Institutional status notice">
+    <div class="container bar-inner">
+      <span><strong>Provisional Institutional Concept:</strong> Vellore Nexus for VIT Vellore — Pending HOD &amp; Administration Approval. Demo accounts use synthetic data.</span>
+      <a href="#/help" class="bar-link">Governance &amp; DPDP Notice</a>
+    </div>
+  </div>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#/" class="brand" aria-label="Vellore Nexus Home">
+        <span class="brand-mark" aria-hidden="true">VN</span>
+        <span class="brand-text">
+          <strong>Vellore Nexus</strong>
+          <small>Interdisciplinary Collaboration · VIT Vellore</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation" id="primary-nav">
+        <a href="#/discover" data-route="discover">Projects</a>
+        <a href="#/research" data-route="research">Research &amp; Faculty</a>
+        <a href="#/talent" data-route="talent">Talent Directory</a>
+        <a href="#/showcase" data-route="showcase">Showcase</a>
+        <a href="#/dashboard" data-route="dashboard" class="auth-only hidden">Dashboard</a>
+        <a href="#/admin" data-route="admin" class="admin-only hidden">Admin</a>
+      </nav>
+
+      <div class="header-actions" id="header-actions">
+        <a href="#/login" class="btn btn-secondary btn-sm">Sign In</a>
+        <a href="#/register" class="btn btn-primary btn-sm">Join Platform</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-shell" tabindex="-1" aria-live="polite">
+    <div class="loading-state">Loading Vellore Nexus...</div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <strong>Vellore Nexus</strong> — Provisional University-Wide Collaboration Platform for VIT Vellore.<br />
+        <small>Built for WCAG 2.2 AA accessibility, OWASP Top 10:2025 security, and Indian DPDP Act 2023 / Rules 2025 compliance. Not officially endorsed by VIT until institutional approval.</small>
+      </div>
+      <div class="footer-links">
+        <a href="#/help">Help &amp; Reporting</a>
+        <a href="#/settings">Privacy &amp; DPDP</a>
+        <a href="#/showcase">Project Showcase</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="assertive"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
