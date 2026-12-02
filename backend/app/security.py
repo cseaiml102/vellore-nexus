@@ -140,11 +140,13 @@ def create_session(conn, user_id: int, ip: str = "", ua: str = "") -> tuple[str,
 
 
 def get_current_user(request: Request) -> dict:
-    session_id = request.cookies.get(config.SESSION_COOKIE_NAME)
-    if not session_id:
-        auth_header = request.headers.get("Authorization", "")
-        if auth_header.startswith("Bearer "):
-            session_id = auth_header[7:].strip()
+    auth_header = request.headers.get("Authorization", "")
+    used_cookie = False
+    if auth_header.startswith("Bearer "):
+        session_id = auth_header[7:].strip()
+    else:
+        session_id = request.cookies.get(config.SESSION_COOKIE_NAME)
+        used_cookie = bool(session_id)
     if not session_id:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required.")
 
@@ -175,7 +177,7 @@ def get_current_user(request: Request) -> dict:
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is deactivated.")
 
         # Enforce CSRF on mutating cookie-authenticated requests
-        if request.method in ("POST", "PUT", "PATCH", "DELETE") and config.SESSION_COOKIE_NAME in request.cookies:
+        if request.method in ("POST", "PUT", "PATCH", "DELETE") and used_cookie:
             header_csrf = request.headers.get("X-CSRF-Token", "")
             if not header_csrf or not hmac.compare_digest(header_csrf, row["csrf_token"]):
                 raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="CSRF token missing or invalid.")

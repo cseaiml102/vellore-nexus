@@ -69,7 +69,7 @@ def run_browser_e2e():
         shots.append(("Desktop Landing (1440px)", s1))
 
         # 2. Login via Synthetic Student Demo Button -> Dashboard with AI Matching
-        driver.get(BASE_URL + "/#/login")
+        driver.execute_script("window.location.hash = '#/login';")
         btn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, ".demo-login")))
         btn.click()
         wait.until(lambda d: "#/dashboard" in d.current_url)
@@ -80,7 +80,7 @@ def run_browser_e2e():
         shots.append(("Student Dashboard + Explainable AI", s2))
 
         # 3. Project Detail View
-        driver.get(BASE_URL + "/#/projects/1")
+        driver.execute_script("window.location.hash = '#/projects/1';")
         wait.until(EC.presence_of_element_located((By.TAG_NAME, "h1")))
         time.sleep(0.5)
         s3 = INTERMEDIATE / "ui_03_project.png"
@@ -88,7 +88,7 @@ def run_browser_e2e():
         shots.append(("Multi-Role Project Detail", s3))
 
         # 4. Mobile Viewport Responsive Check (390x844) + Admin Dashboard
-        driver.get(BASE_URL + "/#/login")
+        driver.execute_script("window.location.hash = '#/login';")
         admin_btn = wait.until(EC.element_to_be_clickable((By.CSS_SELECTOR, 'button[data-email="admin.nexus@vit.ac.in"]')))
         admin_btn.click()
         wait.until(lambda d: "#/admin" in d.current_url)
@@ -99,7 +99,7 @@ def run_browser_e2e():
 
         # Mobile viewport check (zero horizontal overflow)
         driver.set_window_size(390, 844)
-        driver.get(BASE_URL + "/#/discover")
+        driver.execute_script("window.location.hash = '#/discover';")
         wait.until(EC.presence_of_element_located((By.ID, "discover-results")))
         time.sleep(0.5)
         overflow = driver.execute_script("return document.documentElement.scrollWidth > window.innerWidth + 2;")

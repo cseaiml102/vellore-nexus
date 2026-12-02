@@ -1,0 +1,26 @@
+name: Vellore Nexus CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install fastapi uvicorn pydantic numpy httpx
+      - name: Run automated backend, RBAC, concurrency, security & DPDP tests
+        run: python3 tests/run_tests.py
+      - name: Check frontend ES module syntax
+        run: |
+          node --input-type=module -e 'import fs from "fs"; new Function(fs.readFileSync("frontend/js/api.js","utf8").replace(/export /g,""));'
+          node --input-type=module -e 'import fs from "fs"; new Function(fs.readFileSync("frontend/js/app.js","utf8").replace(/^import .*$/m,""));'
+      - name: Build Docker image
+        run: docker build -t vellore-nexus:ci .
